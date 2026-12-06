@@ -11,7 +11,8 @@ pnpm check
 pnpm build    # writes build/ and the offline service worker
 ```
 
-Deploy `build/` as a static site.
+Deploy with the `cf` CLI (never Wrangler): `pnpm build && pnpm exec cf deploy ./build`
+publishes the assets-only Worker `manabase` at manabase.3box.win (`cloudflare.config.ts`).
 
 ## Design
 
