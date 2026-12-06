@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+		<meta name="theme-color" content="#393433" />
+		<meta name="description" content="Life counter, Swiss pairings and draft seating for home Magic events." />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="Manabase" />
+		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+		<link rel="icon" href="%sveltekit.assets%/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<title>Manabase</title>
+		<script>
+			// Apply the saved theme before first paint (see src/lib/settings.svelte.ts).
+			try {
+				var s = JSON.parse(localStorage.getItem('mb:settings') || '{}'), d = document.documentElement, a = s.appearance || 'system';
+				d.dataset.theme = s.theme || 'clay';
+				d.dataset.scheme = a === 'light' || a === 'dark' ? a : a === 'scheduled' ? localStorage.getItem('mb:scheme') || 'light' : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			} catch (e) {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body>
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
