@@ -11,7 +11,7 @@ pnpm check
 pnpm build    # writes build/ and the offline service worker
 ```
 
-Deploy with the `cf` CLI (never Wrangler): `pnpm build && pnpm exec cf deploy ./build`
+Deploy with the `cf` CLI (never Wrangler): `pnpm run deploy` builds, runs the fit test, then
 publishes the assets-only Worker `manabase` at manabase.3box.win (`cloudflare.config.ts`).
 
 ## Design
@@ -33,3 +33,11 @@ Rotating seats moves every player one position clockwise around the table
 layout's orientation; never rotate a panel independently of its position.
 
 Ask the owner before adding visible text or making new design decisions.
+
+## Mobile fit
+
+Screens must never scroll sideways on a phone, ever. The setup and event
+screens may scroll vertically; the life counter must fit the screen. The deploy script runs the fit test
+(`e2e/fit.e2e.ts`) on phone, landscape and tablet viewports and stops if anything
+overflows. Never deploy around it; fix the layout instead. Keep the
+`overflow-x: clip` / `touch-action: manipulation` guard on `html`.
